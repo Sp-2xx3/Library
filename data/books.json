@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "title": "Bridgerton",
+    "author": "Julia",
+    "available": true,
+    "borrowed_by": null
+  },
+  {
+    "title": "Goosebumps",
+    "author": "R.L.Stine",
+    "available": true,
+    "borrowed_by": null
+  }
+]
