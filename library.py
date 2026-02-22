@@ -96,6 +96,23 @@ class Library:
 
         return False, "Book not found."
 
+    def delete_book(self, title):
+        title = title.strip()
+        if not title:
+            return False, "Title cannot be empty."
+
+        for i, book in enumerate(self.books):
+            if book["title"].lower() == title.lower():
+                if not book["available"]:
+                    return False, f"Cannot delete '{book['title']}' because it is currently borrowed."
+
+                deleted_title = book["title"]
+                del self.books[i]
+                self._save_books()
+                return True, f"Book '{deleted_title}' deleted successfully."
+
+        return False, "Book not found."
+
     def return_book(self, title):
         title = title.strip()
         if not title:
